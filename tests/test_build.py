@@ -16,7 +16,7 @@ def test_build_writes_a_self_contained_site(tmp_path: Path) -> None:
     assert f'PYODIDE_VERSION = "{PYODIDE_VERSION}"' in (out / "worker.js").read_text()
 
     manifest = json.loads((out / "py" / "manifest.json").read_text())
-    assert {"bridge.py", "web/server.py", "leverage/__init__.py"} <= set(manifest)
+    assert {"bridge.py", "web/server.py", "levers/__init__.py"} <= set(manifest)
     assert all((out / "py" / name).is_file() for name in manifest)
 
 

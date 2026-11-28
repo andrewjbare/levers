@@ -1,4 +1,4 @@
-// Web Worker that runs the Leverage engine in Pyodide (Python on WebAssembly).
+// Web Worker that runs the Levers engine in Pyodide (Python on WebAssembly).
 //
 // Running Python here rather than on the page keeps the board responsive
 // while a computer opponent thinks. Messages in:  {id, method, path, body}
@@ -7,7 +7,7 @@
 // worker itself failed (for example, Pyodide did not load).
 //
 // Every URL is relative to this script, so the site works under any path,
-// such as /leverage/ on GitHub Pages.
+// such as /levers/ on GitHub Pages.
 
 const PYODIDE_VERSION = "__PYODIDE_VERSION__";  // filled in by scripts/build_static.py
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;

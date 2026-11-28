@@ -1,4 +1,4 @@
-"""Build the static, browser-only Leverage site into ``dist/``.
+"""Build the static, browser-only Levers site into ``dist/``.
 
 Usage (from the repository root)::
 
@@ -11,12 +11,12 @@ the engine running in Pyodide inside a Web Worker. Layout of ``dist/``::
     api-shim.js      sends the page's /api/... fetches to the worker
     worker.js        loads Pyodide and the Python sources, answers requests
     py/manifest.json the Python files below, for the worker to fetch
-    py/leverage/...  the engine package (from the engine submodule)
+    py/levers/...  the engine package (from the engine submodule)
     py/web/...       web/server.py, whose GameState and routes are reused
     py/bridge.py     maps a request onto those routes
     .nojekyll        tells GitHub Pages to serve the files as they are
 
-All URLs are relative, so the site works under a sub-path such as /leverage/.
+All URLs are relative, so the site works under a sub-path such as /levers/.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ def python_sources() -> dict[str, Path]:
     """Map each Python file's path under ``py/`` to its source file."""
     sources = {
         path.relative_to(ENGINE).as_posix(): path
-        for path in sorted((ENGINE / "leverage").rglob("*.py"))
+        for path in sorted((ENGINE / "levers").rglob("*.py"))
     }
     for name in ("web/__init__.py", "web/server.py"):
         sources[name] = ENGINE / name
@@ -59,7 +59,7 @@ def page_html() -> str:
 
 def build(out: Path) -> None:
     """Write the complete static site to ``out``, replacing what was there."""
-    if not (ENGINE / "leverage").is_dir():
+    if not (ENGINE / "levers").is_dir():
         raise SystemExit("engine/ is empty: run `git submodule update --init`")
     if out.exists():
         shutil.rmtree(out)
@@ -83,7 +83,7 @@ def build(out: Path) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     """Parse arguments and build."""
-    parser = argparse.ArgumentParser(description="Build the static Leverage site.")
+    parser = argparse.ArgumentParser(description="Build the static Levers site.")
     parser.add_argument("--out", type=Path, default=ROOT / "dist", help="output folder")
     args = parser.parse_args(argv)
     build(args.out)
